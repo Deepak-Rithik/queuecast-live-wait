@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## QueueCast architecture
+
+- QueueCast queue state lives in Lovable Cloud and uses narrowly scoped Realtime subscriptions rather than process memory, so updates persist and sync across viewers.
+- The public portfolio walkthrough is anonymous and token-only; keep shared demo data non-sensitive and expose state changes through validated database functions so visitors can try it without an account.
