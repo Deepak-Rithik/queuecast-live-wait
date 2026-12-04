@@ -12,7 +12,7 @@ import {
   TicketPlus,
   Users,
 } from "lucide-react";
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -549,7 +549,7 @@ function MetricTile({
 }: {
   label: string;
   value: number;
-  icon: React.ReactNode;
+  icon: ReactNode;
   note: string;
   tone?: "primary" | "secondary" | "accent";
 }) {
