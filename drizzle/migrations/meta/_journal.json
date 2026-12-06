@@ -15,6 +15,13 @@
       "when": 1796137120033,
       "tag": "0001_add_queuecast_dashboard_snapshot",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796569519748,
+      "tag": "0002_secure_queuecast_public_reads",
+      "breakpoints": true
     }
   ]
 }

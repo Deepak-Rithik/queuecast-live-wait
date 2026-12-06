@@ -108,27 +108,8 @@ function QueueCastDashboard() {
     };
 
     const channel = supabase
-      .channel(`queuecast-dashboard-${Math.random().toString(36).slice(2)}`)
-      .on(
-        "postgres_changes",
-        { event: "INSERT", schema: "public", table: "queue_entries" },
-        refreshQueue,
-      )
-      .on(
-        "postgres_changes",
-        { event: "UPDATE", schema: "public", table: "queue_entries" },
-        refreshQueue,
-      )
-      .on(
-        "postgres_changes",
-        { event: "UPDATE", schema: "public", table: "queue_counters" },
-        refreshQueue,
-      )
-      .on(
-        "postgres_changes",
-        { event: "UPDATE", schema: "public", table: "queue_settings" },
-        refreshQueue,
-      )
+      .channel("queuecast:public")
+      .on("broadcast", { event: "queue_updated" }, refreshQueue)
       .subscribe((status) => {
         if (status === "SUBSCRIBED") {
           if (hasSubscribed) {

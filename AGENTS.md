@@ -31,5 +31,5 @@ use the editor.
 
 ## QueueCast architecture
 
-- QueueCast queue state lives in Lovable Cloud and uses narrowly scoped Realtime subscriptions rather than process memory, so updates persist and sync across viewers.
+- QueueCast reads and changes queue data only through validated database functions; viewers receive data-free queue update notifications so public demo rows cannot be selected directly.
 - The public portfolio walkthrough is anonymous and token-only; keep shared demo data non-sensitive and expose state changes through validated database functions so visitors can try it without an account.
